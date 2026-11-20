@@ -1,0 +1,292 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fffdfb;
+  --fg: #2b2523;
+  --muted: #8a7f7b;
+  --border: rgba(0, 0, 0, 0.09);
+  --accent: #e0523f;
+  --btn-bg: rgba(0, 0, 0, 0.05);
+  --btn-hover: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.03);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1e1d;
+    --fg: #f1ece9;
+    --muted: #9a908b;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #e8604d;
+    --btn-bg: rgba(255, 255, 255, 0.07);
+    --btn-hover: rgba(255, 255, 255, 0.13);
+    --input-bg: rgba(255, 255, 255, 0.06);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  color: var(--fg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.titlebar {
+  flex: 0 0 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 0 12px;
+}
+
+.titlebar-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--btn-hover);
+  color: var(--fg);
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.phase-name {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.time {
+  font-size: 46px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  color: var(--accent);
+}
+
+body[data-phase="short"] .time {
+  color: #2f8f66;
+}
+
+body[data-phase="long"] .time {
+  color: #3f6bd8;
+}
+
+body[data-status="paused"] .time {
+  opacity: 0.55;
+}
+
+.meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.actions button,
+.settings-actions button {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:hover {
+  filter: brightness(1.07);
+}
+
+.secondary {
+  background: var(--btn-bg);
+  color: var(--fg);
+}
+
+.secondary:hover {
+  background: var(--btn-hover);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.ghost:hover {
+  background: var(--btn-bg);
+  color: var(--fg);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#settings-view {
+  justify-content: flex-start;
+  padding: 4px 12px 10px;
+  overflow-y: auto;
+}
+
+#settings-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+}
+
+label.check input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+select {
+  width: 100%;
+  cursor: pointer;
+}
+
+input[type="text"] {
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+.message {
+  min-height: 14px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.message.error {
+  color: #d23c2f;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.settings-actions .primary {
+  flex: 1;
+}
+
+#settings-view::-webkit-scrollbar {
+  width: 6px;
+}
+
+#settings-view::-webkit-scrollbar-thumb {
+  background: var(--btn-hover);
+  border-radius: 3px;
+}

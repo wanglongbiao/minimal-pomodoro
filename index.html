@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>极简番茄钟</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="titlebar" data-tauri-drag-region>
+        <span class="titlebar-label" data-tauri-drag-region data-i18n="appName">极简番茄钟</span>
+        <div class="titlebar-actions">
+          <button
+            id="settings-btn"
+            class="icon-btn"
+            data-i18n-title="settingsTitle"
+            data-i18n-aria="settingsTitle"
+            title="设置"
+            aria-label="设置"
+          >
+            ⚙
+          </button>
+          <button
+            id="close-btn"
+            class="icon-btn"
+            data-i18n-title="minimizeTitle"
+            data-i18n-aria="minimizeTitle"
+            title="最小化到任务栏"
+            aria-label="最小化到任务栏"
+          >
+            ×
+          </button>
+        </div>
+      </header>
+
+      <main id="timer-view" class="view">
+        <div class="phase-name" id="phase-label">工作</div>
+        <div class="time" id="time">30:00</div>
+        <div class="meta" id="meta">第 1 / 4 轮</div>
+        <div class="actions">
+          <button id="toggle-btn" class="primary" data-i18n="start">开始</button>
+          <button id="skip-btn" class="secondary" data-i18n="skip" disabled>跳过</button>
+          <button id="reset-btn" class="ghost" data-i18n="reset">重置</button>
+        </div>
+      </main>
+
+      <main id="settings-view" class="view hidden">
+        <form id="settings-form">
+          <div class="grid">
+            <label><span data-i18n="workMinutes">工作（分钟）</span>
+              <input id="work-minutes" type="number" min="1" max="180" step="1" />
+            </label>
+            <label><span data-i18n="shortBreakMinutes">短休（分钟）</span>
+              <input id="short-break-minutes" type="number" min="1" max="60" step="1" />
+            </label>
+            <label><span data-i18n="longBreakMinutes">长休（分钟）</span>
+              <input id="long-break-minutes" type="number" min="1" max="120" step="1" />
+            </label>
+            <label><span data-i18n="longBreakInterval">长休间隔（轮）</span>
+              <input id="long-break-interval" type="number" min="1" max="12" step="1" />
+            </label>
+          </div>
+
+          <label><span data-i18n="language">语言</span>
+            <select id="language">
+              <option value="system" data-i18n="followSystem">跟随系统</option>
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+
+          <label class="check">
+            <input id="auto-switch" type="checkbox" />
+            <span data-i18n="autoSwitch">工作结束后自动开始休息</span>
+          </label>
+
+          <div class="grid">
+            <label><span data-i18n="primaryShortcut">开始/暂停快捷键</span>
+              <input
+                id="primary-shortcut"
+                type="text"
+                readonly
+                data-i18n-placeholder="shortcutPlaceholder"
+                placeholder="点击后按组合键"
+              />
+            </label>
+            <label><span data-i18n="skipShortcut">跳过快捷键</span>
+              <input
+                id="skip-shortcut"
+                type="text"
+                readonly
+                data-i18n-placeholder="shortcutPlaceholder"
+                placeholder="点击后按组合键"
+              />
+            </label>
+          </div>
+
+          <label class="check">
+            <input id="autostart" type="checkbox" />
+            <span data-i18n="autostart">开机自动启动</span>
+          </label>
+
+          <p id="settings-message" class="message" role="status"></p>
+
+          <div class="settings-actions">
+            <button type="submit" class="primary" data-i18n="save">保存</button>
+            <button type="button" id="defaults-btn" class="secondary" data-i18n="restoreDefaults">
+              恢复默认
+            </button>
+            <button type="button" id="back-btn" class="ghost" data-i18n="back">返回</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>
